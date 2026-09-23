@@ -1,0 +1,50 @@
+﻿===== BEFORE CLEANUP =====
+-rw-rw-r-- 1 jack  jack     1569 Sep 23 01:13 /tmp/_wb_apply.sh
+-rw-rw-r-- 1 jack  jack      868 Sep 23 01:57 /tmp/_wb_base.sh
+-rw-rw-r-- 1 jack  jack     1643 Sep 23 01:10 /tmp/_wb_check2.sh
+-rw-rw-r-- 1 jack  jack     1931 Sep 23 01:11 /tmp/_wb_check3.sh
+-rw-rw-r-- 1 jack  jack     1569 Sep 23 01:06 /tmp/_wb_check.sh
+-rw-rw-r-- 1 jack  jack     1251 Sep 23 01:18 /tmp/_wb_cleanup_scan.sh
+-rw-rw-r-- 1 jack  jack      739 Sep 23 02:02 /tmp/_wb_cleanup.sh
+-rw-r--r-- 1 10001 10001 1627386 Sep 23 01:58 /tmp/_wb_imagesrc.tar.gz
+-rw-r--r-- 1 root  root   167561 Sep 23 01:58 /tmp/_wb_incoming.tar.gz
+-rw-rw-r-- 1 jack  jack      783 Sep 23 01:12 /tmp/_wb_inspect.sh
+-rw-r--r-- 1 root  root    33116 Sep 23 01:58 /tmp/_wb_layers.tar.gz
+-rw-rw-r-- 1 jack  jack     2504 Sep 23 01:17 /tmp/_wb_postverify.sh
+-rw-rw-r-- 1 jack  jack     4045 Sep 23 01:14 /tmp/_wb_preflight2.sh
+-rw-rw-r-- 1 jack  jack     2567 Sep 23 01:16 /tmp/_wb_preflight3.sh
+-rw-rw-r-- 1 jack  jack     4300 Sep 23 01:12 /tmp/_wb_preflight.sh
+-rw-rw-r-- 1 jack  jack      766 Sep 23 01:48 /tmp/_wb_probe2.sh
+-rw-rw-r-- 1 jack  jack     1173 Sep 23 01:50 /tmp/_wb_probe3.sh
+-rw-rw-r-- 1 jack  jack      949 Sep 23 01:50 /tmp/_wb_probe4.sh
+-rw-rw-r-- 1 jack  jack      743 Sep 23 01:50 /tmp/_wb_probe5.sh
+-rw-rw-r-- 1 jack  jack      329 Sep 23 01:51 /tmp/_wb_probe6.sh
+-rw-rw-r-- 1 jack  jack      436 Sep 23 01:51 /tmp/_wb_probe7.sh
+-rw-rw-r-- 1 jack  jack      268 Sep 23 01:51 /tmp/_wb_probe8.sh
+-rw-rw-r-- 1 jack  jack      743 Sep 23 01:47 /tmp/_wb_probe.sh
+-rw-rw-r-- 1 jack  jack     4182 Sep 23 01:13 /tmp/_wb_promote.sh
+-rw-rw-r-- 1 jack  jack     1171 Sep 23 01:58 /tmp/_wb_pull2.sh
+-rw-rw-r-- 1 jack  jack      954 Sep 23 01:58 /tmp/_wb_pull.sh
+-rw-rw-r-- 1 jack  jack      838 Sep 23 01:17 /tmp/_wb_snapshot.sh
+-rw-r--r-- 1 root  root  1684717 Sep 23 01:58 /tmp/_wb_sources.tar.gz
+===== AFTER CLEANUP (搴斾负绌? =====
+-rw-rw-r-- 1 jack jack 1569 Sep 23 01:13 /tmp/_wb_apply.sh
+-rw-rw-r-- 1 jack jack 1643 Sep 23 01:10 /tmp/_wb_check2.sh
+-rw-rw-r-- 1 jack jack 1931 Sep 23 01:11 /tmp/_wb_check3.sh
+-rw-rw-r-- 1 jack jack 1569 Sep 23 01:06 /tmp/_wb_check.sh
+-rw-rw-r-- 1 jack jack 1251 Sep 23 01:18 /tmp/_wb_cleanup_scan.sh
+-rw-rw-r-- 1 jack jack  739 Sep 23 02:02 /tmp/_wb_cleanup.sh
+-rw-rw-r-- 1 jack jack  783 Sep 23 01:12 /tmp/_wb_inspect.sh
+-rw-rw-r-- 1 jack jack 2504 Sep 23 01:17 /tmp/_wb_postverify.sh
+-rw-rw-r-- 1 jack jack 4045 Sep 23 01:14 /tmp/_wb_preflight2.sh
+-rw-rw-r-- 1 jack jack 2567 Sep 23 01:16 /tmp/_wb_preflight3.sh
+-rw-rw-r-- 1 jack jack 4300 Sep 23 01:12 /tmp/_wb_preflight.sh
+-rw-rw-r-- 1 jack jack 4182 Sep 23 01:13 /tmp/_wb_promote.sh
+-rw-rw-r-- 1 jack jack  838 Sep 23 01:17 /tmp/_wb_snapshot.sh
+宸插叏閮ㄦ竻鐞?===== FINAL SERVER STATE =====
+2026-09-14 01:28:41
+operations-validation-portal-1|local/operations-portal:20260922-shipping-table-fit-01|Up 45 minutes (healthy)
+mexico-profit-daily-profit-daily-1|local/mexico-profit-daily:1|Up 7 days (healthy)
+operations-validation-agents-1|local/agent-skill-manager:20260909-validation-03|Up 8 days (healthy)
+{"status":"ok","service":"operations-portal","mode":"operations","listing_mode":"direct_submission","release":"20260922-shipping-table-fit-01","send_enabled":false,"publish_enabled":true,"publish_gate":"authenticated_user_confirmation","publication_adapters":["tiktok_lotus","shein_yipaneima"],"authentication":"session"}
+DONE
