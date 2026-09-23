@@ -193,4 +193,69 @@
 - 圆盘图改为「前 5 名 + 其他 N 个账号」合并展示，渠道数超过 6 个时不再逐一列出，以可读性优先。
 - 本次改动为承接先前未完成的任务，该任务在接手前未产生任何发布包，生产在其接手期间没有任何变更。
 
+---
+
+## 2026-09-23：内容罗盘圆盘加入回弹动效，七个工作台视图切换改为淡入位移微缩放交叉过渡
+
+**发布版本：** `20260923-account-ui-02`  
+**生产入口：** `http://192.168.0.2:8080/`  
+**状态：** 已部署，运行健康
+
+### 改动目的
+
+`20260923-account-ui-01` 上线后用户提出两处动效问题：一是内容罗盘的圆盘动画生硬、没有回弹；二是除 `/?view=content`（有圆盘与圆柱动画）外，切换到其他工作台视图时几乎没有过渡动画，观感僵硬。本次只针对动效做改造，不涉及任何业务功能。
+
+### 主要改动
+
+- 内容罗盘圆盘动效按「角度 + 缩放 + 数字」三层叠加实现回弹，时长统一为 `760ms`：
+  - **角度层**：前 `75%` 时长用 `easeOutCubic` 扫到整圈，最后 `25%` 用正弦回退 `1.6%`（约到 `354°`），在接缝处留下一道细小的底色缺口，形成「转到位再轻轻收一下」的观感。
+  - **缩放层**：整圈缩放按阻尼正弦 `sin(π·1.6k)·(1-k)^1.2 / 0.6512` 弹跳，振幅 `5%`（峰值约 `1.05` 倍）。**圆盘的回弹必须做在缩放上**：角度维度物理上无法过冲（`360°` 已是整圈，越过只能重新变少），所以过冲只能由缩放与数字承担。
+  - **数字层**：总播放数字的缓动由 `k^2.4` 改为 `easeOutBack(k, 1.6)`，先冲高到约 `107.5%` 再回落，与圆盘同步收尾；数字时长与圆盘对齐（原 `720ms` → `760ms`）。
+- 七个工作台视图切换改为交叉过渡（淡入 + 上移 + 微缩放）：
+  - 新增相对定位容器 `portalViewStack`；当前视图以 `key={view}` 强制 React 重新挂载，从而每次都重放 `viewEnter`（`220ms`，`opacity 0→1`、`translateY(10px)→0`、`scale(0.985)→1`，缓动 `cubic-bezier(0.22,0.61,0.36,1)`）。
+  - 离开的视图用双缓冲保留一层 `portalViewLeaving`（`position:absolute; inset:0 0 auto 0`），播放 `viewLeave`（`160ms`，`opacity 1→0`、`translateY(-6px)`、`scale(0.995)`），并设 `pointer-events:none` 与 `aria-hidden="true"` 避免拦截点击与污染无障碍树；`260ms` 后卸载，略长于动画本身以免出现闪断。
+  - 顶栏标题以视图 `key` 重挂载，重放 `titleIn`（`160ms`，淡入 + 从左侧 `-4px` 滑入）。
+  - 侧边栏选中态左侧竖条重放 `navBarIn`（`150ms`，`scaleY(0)→1`，`transform-origin: center`），使切换时的选中态有生长感。
+- 跨路由切换（`/advertising`、`/shipping`、`/tax` 等会整页跳转的入口）补上离开过渡：外壳 `.portalShell` 淡出，主区 `.portalMain` 上移 `6px`；同时把原先的 `portalEnter`（带 `translateY(6px)`）替换为纯透明度的 `portalFade`。
+- **修正一处会引入回归的实现（重要）**：离开位移最初写在 `.portalShell` 上，但侧边栏 `.portalSidebar` 是 `position: fixed`，父级一旦有 `transform` 会建立新的包含块，把 fixed 降级为 absolute，页面已滚动时侧边栏会瞬间跳到文档顶部再消失。因此位移改挂到 `.portalMain`（内部无 fixed 元素），并新增 2 条断言锁死「`.portalShell` 的离开规则不得含 `transform`」。
+- `prefers-reduced-motion: reduce` 兜底同步扩展：新增的 `viewEnter` / `viewLeave` / `navBarIn` / `titleIn` 全部关闭，`portalViewLeaving` 直接 `display: none`，`.portalLeaving .portalMain` 位移归零。
+- 未改动任何业务接口、数据字段、采集任务、权限模型与发布审批逻辑。
+
+### 数据与安全
+
+- 未重启服务器，只重建 `operations-validation-portal-1` 门户容器。
+- 未修改生产业务数据、采集结果、用户权限模型或发布审批逻辑。
+- 候选环境使用生产认证数据库的隔离副本，测试完成后已删除候选副本。
+- 广告、包邮、税率数据在门户容器中保持只读挂载；旧业务静态脚本继续通过 SHA-256 校验，未变更。
+- 新增动效全部为纯 CSS 与 `requestAnimationFrame` 计算，不引入任何新的网络请求、定时轮询或数据读取。
+
+### 部署与回滚
+
+- 上一生产镜像：`local/operations-portal:20260923-account-ui-01`
+- 当前生产镜像：`local/operations-portal:20260923-account-ui-02`
+- 两阶段发布：先由 `install.sh`（`CANDIDATE_ONLY=1`）构建 3086 端口隔离候选并校验，再由 `promote.sh` 切换生产；任一步失败自动回滚旧镜像。
+- compose override 链在 `shipping_table_fit` 之后追加 `account_ui_01` 一层（新增变量 `account_ui_01`），使 `old` 组合与 `promote` 前的真实生产配置等价，保证自动回滚落在正确镜像上。
+- `install.sh` 的生产基线断言由 `20260922-shipping-table-fit-01` 更正为 `20260923-account-ui-01`；`old_image` 同步为 `20260923-account-ui-01`。这是复制上一版发布包时最容易漏改、且会导致部署前自检失败的一处（本次在打包脚本里以显式替换 + 计数断言处理，避免静默漏改）。
+- 已删除候选认证数据库隔离副本 `releases/20260923-account-ui-02/candidate-auth`；按惯例保留 `incoming/20260923-account-ui-02`。
+- 历史镜像全部保留，未执行任何镜像清理，供回滚使用。
+
+### 验证结果
+
+- 发布包 `SHA256SUMS` 共 `11` 项，本地自校验与服务器 `incoming` 目录校验全部通过；`SHA256SUMS` 为 LF 且无 BOM。
+- 本地与候选镜像内测试均为 `18/18` 通过（在 01 的 `16` 项基础上新增 2 项：视图交叉过渡、圆盘回弹）。
+- 镜像内容比对：编译产物命中 `portalViewStack`（6 处）、`portalViewLeaving`（10 处）、`viewEnter`（8 处）、`viewLeave`（8 处）、`navBarIn`（8 处）、`titleIn`（8 处），且旧标记 `portalEnter` 命中 `0` 处，确认改动的确进入编译产物、旧实现已彻底移除。
+- 候选容器健康检查通过，`/login` 返回 `200`。
+- 切换后：门户容器 `running / healthy`，重启次数 `0`；`/api/health` 返回 `release=20260923-account-ui-02`、`listing_mode=direct_submission`、`publish_enabled=true`、`authentication=session`，生产配置完整保留（与切换前一致）。
+- 8 项生产路由检查全部通过：`/`、`/monitor`、`/advertising`、`/shipping`、`/tax`、`/account` 返回 `303`，`/api/ops-monitor` 返回 `401`，`/login` 返回 `200`。
+- `mexico-profit-daily-profit-daily-1` 与 `operations-validation-agents-1` 的容器 ID、镜像 ID、启动时间与切换前完全一致（分别为 `4ad44217…` / `2026-09-14T08:39:29Z` 与 `3de0d17b…` / `2026-09-15T02:43:42Z`），未被重建。
+- 旧业务静态资源哈希未变：广告、包邮、税率 `app.js` 与认证 `store.mjs`。
+- 未执行：`/account`、内容罗盘等页面需要登录，本次未做浏览器像素级目视回归，最终视觉效果由用户自行确认。
+
+### 已知限制
+
+- 候选环境有意缺少生产的 listing 与认证配置（候选由一次性 `docker run` 启动），其 `/api/health` 会显示 `listing_mode=reviewed_plan_required`、`publish_enabled=false`，属预期现象，不是故障。因此候选只能验证页面渲染与路由，不能验证发布、上架等业务流。
+- 圆盘 `760ms` 与视图切换 `220ms` 是两个独立可调参数：若实际观感偏慢或偏快，可分别调整 `DONUT_DURATION` 与 `viewEnter` 时长，互不影响。回弹幅度由 `DONUT_SCALE`（默认 `5%`）与数字侧的 `easeOutBack` 过冲系数（默认 `1.6`）控制。
+- 交叉过渡期间旧视图以绝对定位叠放，因此切换瞬间容器高度以新视图为准；两个视图高度差异很大时，页面滚动位置可能有一次轻微跳动，属该方案的固有取舍。
+- 开启系统「减弱动效」后所有位移、缩放与回弹都会被关闭，仅保留淡入，这是刻意的无障碍取舍。
+
 
