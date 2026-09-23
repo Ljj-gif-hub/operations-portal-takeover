@@ -1,0 +1,13 @@
+services:
+  portal:
+    image: local/operations-portal:20260911-auth-01
+    environment:
+      OPS_WEB_RELEASE: 20260911-auth-01
+      OPS_AUTH_DB: /data/auth/users.sqlite
+      OPS_AUTH_ORIGINS: http://192.168.0.2:8080,http://127.0.0.1:13080
+      OPS_AUTH_SECURE_COOKIE: "false"
+    volumes:
+      - type: bind
+        source: /data/projects/operations/state/auth
+        target: /data/auth
+        bind: {create_host_path: false}

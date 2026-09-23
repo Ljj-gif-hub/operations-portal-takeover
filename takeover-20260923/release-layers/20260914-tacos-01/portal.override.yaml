@@ -1,0 +1,12 @@
+services:
+  portal:
+    image: local/operations-portal:20260914-tacos-01
+    environment:
+      OPS_WEB_RELEASE: 20260914-tacos-01
+      OPS_TACOS_DATA_DIR: /data/tacos
+    volumes:
+      - type: bind
+        source: /home/jack/mercado-tacos-monitor/public
+        target: /data/tacos
+        read_only: true
+        bind: {create_host_path: false}

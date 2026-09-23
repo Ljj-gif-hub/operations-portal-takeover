@@ -1,0 +1,10 @@
+﻿=== 本地落地文件（大小/哈希） ===
+_wb_imagesrc.tar.gz  1627386B  sha256=d3b0abceb4012407dab39e7c78fb100d9c2084bdb4dfed7f83ccdb40bffab514
+_wb_incoming.tar.gz  167561B  sha256=d3685c59309c4e96c4898ff03385747e73b19b43c9ef7fde45f20155ac0537a0
+_wb_layers.tar.gz  33116B  sha256=a83aaf9e45c29cedf0e90b5a6e382b52a28dc45f6dd8867e142bc9e7bc704831
+_wb_sources.tar.gz  1684717B  sha256=081f261a1445b1cfa067e65702a58fed9289e6f9eb586dcf51511cd11fcbb420
+=== 与服务器端哈希对照 ===
+expect sources  = 081f261a1445b1cfa067e65702a58fed9289e6f9eb586dcf51511cd11fcbb420
+expect layers   = a83aaf9e45c29cedf0e90b5a6e382b52a28dc45f6dd8867e142bc9e7bc704831
+expect incoming = d3685c59309c4e96c4898ff03385747e73b19b43c9ef7fde45f20155ac0537a0
+expect imagesrc = d3b0abceb4012407dab39e7c78fb100d9c2084bdb4dfed7f83ccdb40bffab514

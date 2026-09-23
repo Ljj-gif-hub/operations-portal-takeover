@@ -1,0 +1,5 @@
+services:
+  portal:
+    image: local/operations-portal:20260914-listing-repair-02
+    environment:
+      OPS_WEB_RELEASE: 20260914-listing-repair-02

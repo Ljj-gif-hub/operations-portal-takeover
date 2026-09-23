@@ -1,0 +1,106 @@
+=== 本机发布包 layer 与当前镜像源码逐文件比对 ===
+checked=82 same=58 diff=24 missing=0 skipped_dockerfile=7
+
+[20260922-nav-box-fix-01] 10 files
+same              advertising/index.html
+DIFF              advertising/style.css
+DIFF              app/page.tsx
+same              app/portal.css
+same              shipping/index.html
+DIFF              shipping/style.css
+same              tax/index.html
+DIFF              tax/style.css
+same              tests/ops-monitor.test.mjs
+DIFF              tests/unified-ui.test.mjs
+[20260922-nav-hover-fix-01] 10 files
+same              advertising/index.html
+same              advertising/style.css
+DIFF              app/page.tsx
+same              app/portal.css
+same              shipping/index.html
+same              shipping/style.css
+same              tax/index.html
+same              tax/style.css
+same              tests/ops-monitor.test.mjs
+DIFF              tests/unified-ui.test.mjs
+[20260922-nav-size-fix-01] 10 files
+same              advertising/index.html
+DIFF              advertising/style.css
+DIFF              app/page.tsx
+same              app/portal.css
+same              shipping/index.html
+DIFF              shipping/style.css
+same              tax/index.html
+DIFF              tax/style.css
+same              tests/ops-monitor.test.mjs
+DIFF              tests/unified-ui.test.mjs
+[20260922-navigation-01] 4 files
+DIFF              app/page.tsx
+DIFF              app/portal.css
+same              tests/navigation-ui.test.mjs
+same              tests/ops-monitor.test.mjs
+[20260922-react-monitoring-01] 19 files
+same              advertising/index.html
+same              advertising/style.css
+same              app/advertising/page.tsx
+same              app/layout.tsx
+DIFF              app/monitoring.css
+same              app/page.tsx
+same              app/portal-shell.tsx
+DIFF              app/portal.css
+DIFF              app/shipping/page.tsx
+same              app/tax/page.tsx
+same              auth/advertising-handler.mjs
+same              auth/server.mjs
+same              shipping/index.html
+same              shipping/style.css
+same              tax/index.html
+same              tax/style.css
+same              tests/ops-monitor.test.mjs
+same              tests/react-monitoring.test.mjs
+DIFF              tests/unified-ui.test.mjs
+[20260922-shipping-table-fit-01] 19 files
+same              advertising/index.html
+same              advertising/style.css
+same              app/advertising/page.tsx
+same              app/layout.tsx
+same              app/monitoring.css
+same              app/page.tsx
+same              app/portal-shell.tsx
+DIFF              app/portal.css
+same              app/shipping/page.tsx
+same              app/tax/page.tsx
+same              auth/advertising-handler.mjs
+same              auth/server.mjs
+same              shipping/index.html
+same              shipping/style.css
+same              tax/index.html
+same              tax/style.css
+same              tests/ops-monitor.test.mjs
+same              tests/react-monitoring.test.mjs
+same              tests/unified-ui.test.mjs
+[20260922-unified-ui-01] 10 files
+same              advertising/index.html
+DIFF              advertising/style.css
+DIFF              app/page.tsx
+same              app/portal.css
+same              shipping/index.html
+DIFF              shipping/style.css
+same              tax/index.html
+DIFF              tax/style.css
+same              tests/ops-monitor.test.mjs
+DIFF              tests/unified-ui.test.mjs
+
+=== 关键标志文件是否在镜像源码中 ===
+app/portal-shell.tsx                     OK  4004 bytes
+app/monitoring.css                       OK  11339 bytes
+app/shipping/page.tsx                    OK  8373 bytes
+app/advertising/page.tsx                 OK  11175 bytes
+app/tax/page.tsx                         OK  8181 bytes
+app/api/ops-monitor/route.ts             OK  10117 bytes
+lib/listing/direct-publication.ts        OK  17543 bytes
+auth/server.mjs                          OK  10147 bytes
+advertising/app.js                       OK  5163 bytes
+shipping/app.js                          OK  3840 bytes
+tax/app.js                               OK  4737 bytes
+auth/store.mjs                           OK  9759 bytes

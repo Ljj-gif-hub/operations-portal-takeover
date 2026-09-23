@@ -1,0 +1,166 @@
+.shopPicker{position:relative}.shopMenu{position:absolute;right:0;top:46px;z-index:20;width:210px;background:white;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 16px 40px #17223824}.shopMenu button{display:flex;width:100%;justify-content:space-between;border:0;padding:11px 12px}.shopMenu button.selected{background:#eef3ff;color:#2f5ed7}.shopMenu small{color:#8994a6}.freshNote{text-align:right;margin:8px 0 -12px;color:#8a95a8;font-size:10px}.emptyState{margin-top:18px;padding:34px;text-align:center;border:1px dashed #d8deea;border-radius:12px;background:#fafbfe;color:#8792a5;font-size:12px}.modalBackdrop{position:fixed;inset:0;z-index:100;background:#10192e80;display:grid;place-items:center;padding:20px}.ownerModal{width:min(520px,100%);background:white;border-radius:16px;padding:22px;box-shadow:0 24px 80px #10192e55}.modalHead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.modalHead h2{margin:0 0 5px;font-size:18px}.modalHead p{margin:0;color:#8490a3;font-size:11px}.modalHead>button{border:0;background:#f0f3f8;border-radius:8px;width:32px;height:32px;font-size:20px}.ownerModal label{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ownerModal label span b,.ownerModal label span small{display:block}.ownerModal label span b{font-size:12px}.ownerModal label span small{color:#8994a6;font-size:10px;margin-top:4px}.ownerModal input{width:100%;border:1px solid #dce2ec;border-radius:9px;padding:10px 11px;outline:none}.ownerModal input:focus{border-color:#4b70e9;box-shadow:0 0 0 3px #4b70e916}.modalActions{text-align:right;margin-top:17px}.modalActions button{border:0;background:#315fdc;color:white;border-radius:9px;padding:10px 22px}
+.controls select{border:1px solid var(--line);background:#fff;padding:10px 34px 10px 12px;border-radius:9px;color:#5d687a;cursor:pointer}
+.notManaged{display:inline-block;color:#7b8798;background:#eef1f5;border-radius:20px;padding:5px 9px;font-size:11px}
+.vr{grid-template-columns:1.25fr 1.5fr .75fr 1.05fr 1.2fr .7fr .55fr .45fr;min-width:1020px}.videoLink{display:inline-block;color:#315fdc;text-decoration:none;background:#eef3ff;border-radius:7px;padding:6px 9px;font-weight:600}.videoLink:hover{background:#dfe8ff}
+.ownerField{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ownerField span b,.ownerField span small{display:block}.ownerField span b{font-size:12px}.ownerField span small{color:#8994a6;font-size:10px;margin-top:4px}
+
+.monitorAlert {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.monitorAlert.error {
+  border-color: #ffb7b7;
+  background: #fff5f5;
+}
+
+.monitorAlert.warning {
+  border-color: #f0cf85;
+  background: #fff7e6;
+}
+
+.monitorAlert ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 11px;
+}
+
+.monitorAlert strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.monitorServiceList {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.monitorServiceItem {
+  display: grid;
+  grid-template-columns: 1.1fr 96px 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.monitorServiceItem small,
+.monitorJob small,
+.monitorItem small,
+.monitorItem p {
+  color: #7887a0;
+  font-size: 11px;
+}
+
+.monitorServiceItem em {
+  justify-self: end;
+  text-align: right;
+  color: #8b97aa;
+  font-size: 11px;
+}
+
+.monitorBadge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #eef1f8;
+  font-size: 11px;
+  color: #496183;
+}
+
+.monitorBadge.ok {
+  background: #e6f8ef;
+  color: #1f8a57;
+}
+
+.monitorBadge.warn {
+  background: #fff1d6;
+  color: #9f6c0f;
+}
+
+.monitorBadge.bad {
+  background: #ffe4e4;
+  color: #a33a3a;
+}
+
+.monitorBadge.idle {
+  background: #f0f3f9;
+  color: #68768a;
+}
+
+.monitorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.monitorItem {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.monitorItem strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.monitorJobs {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.monitorJob {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.monitorJob header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.monitorJob p {
+  margin: 0 0 8px;
+}
+
+.monitorTwoCol {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.2fr) 1fr;
+}
+
+.monitorOneCol {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.monitorHardwareGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; margin-top: 14px; }
+.monitorHardwareCard { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcff; min-width: 0; }
+.monitorHardwareCard > span { font-size: 12px; color: #65738b; }
+.monitorHardwareCard strong { font-size: 25px; line-height: 1.1; color: #18253c; }
+.monitorHardwareCard small,.monitorHardwareNote { font-size: 11px; color: #77869b; }
+.monitorHardwareNote { margin: 13px 0 0; }
+.monitorMeter { height: 8px; border-radius: 999px; background: #e8edf6; overflow: hidden; }
+.monitorMeter span { display: block; height: 100%; border-radius: inherit; background: #4e74e6; transition: width .3s ease; }
+.monitorTimeline { list-style: none; padding: 0; margin: 15px 0 0; border-top: 1px solid var(--line); }
+.monitorTimeline li { display: grid; grid-template-columns: minmax(145px,.24fr) 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.monitorTimeline time,.monitorTimeline small { color: #8290a4; font-size: 11px; }
+.monitorTimeline li > div { min-width: 0; }
+.monitorTimeline strong { margin-left: 8px; font-size: 12px; color: #25334a; }
+.monitorTimeline p { margin: 7px 0 4px; font-size: 11px; color: #5f7088; overflow-wrap: anywhere; }
+.monitorMore { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: white; color: #355bd1; cursor: pointer; }
+@media (max-width: 700px) { .monitorTimeline li { grid-template-columns: 1fr; gap: 5px; } }

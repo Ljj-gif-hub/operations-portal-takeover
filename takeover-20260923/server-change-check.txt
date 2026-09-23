@@ -1,0 +1,12 @@
+﻿=== before_lines=173 after_lines=173 ===
+manifest_before=145 manifest_after=145
+MANIFEST_IDENTICAL=True
+=== 容器与运行时长对照 ===
+BEFORE: 2026-09-14 01:28:41
+BEFORE: /operations-validation-portal-1|ImageID=sha256:8b41b27963be1c23e9b6e6fb80b955fe4ca4b18edc8c6617ff761a388e78e263|Started=2026-09-23T01:17:15.5627218Z|Restarts=0
+BEFORE: /operations-validation-agents-1|ImageID=sha256:3827781a649c62fd3d97801f71c374a336ffc617f2183d4d03a0d90a996f22ee|Started=2026-09-14T08:39:29.936381848Z|Restarts=0
+BEFORE: /mexico-profit-daily-profit-daily-1|ImageID=sha256:96114f41e35f7d41a799f661dc7693a49d3fb2191f58f0e12b00a8e4d3c5cea7|Started=2026-09-15T02:43:42.253134849Z|Restarts=0
+AFTER : 2026-09-14 01:28:41
+AFTER : /operations-validation-portal-1|ImageID=sha256:8b41b27963be1c23e9b6e6fb80b955fe4ca4b18edc8c6617ff761a388e78e263|Started=2026-09-23T01:17:15.5627218Z|Restarts=0
+AFTER : /operations-validation-agents-1|ImageID=sha256:3827781a649c62fd3d97801f71c374a336ffc617f2183d4d03a0d90a996f22ee|Started=2026-09-14T08:39:29.936381848Z|Restarts=0
+AFTER : /mexico-profit-daily-profit-daily-1|ImageID=sha256:96114f41e35f7d41a799f661dc7693a49d3fb2191f58f0e12b00a8e4d3c5cea7|Started=2026-09-15T02:43:42.253134849Z|Restarts=0

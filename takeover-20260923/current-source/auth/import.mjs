@@ -1,0 +1,12 @@
+import { readFileSync, existsSync } from 'node:fs';
+import { AuthStore } from './store.mjs';
+process.umask(0o077);
+const [source,destination]=process.argv.slice(2);
+if(!source||!destination||existsSync(destination))throw new Error('Import requires source and a new database path');
+const expected={chenghao:'程浩',wuqingxiu:'吴青秀',chengzihao:'程子浩',lizicong:'李梓聪'};
+const rows=readFileSync(source,'utf8').trim().split(/\r?\n/).map(line=>line.split(':'));
+if(rows.length!==4||new Set(rows.map(r=>r[0])).size!==4||rows.some(([user,hash,...extra])=>!expected[user]||extra.length||!/^\$apr1\$[./a-zA-Z0-9]{1,8}\$[./a-zA-Z0-9]{22}$/.test(hash)))throw new Error('Unexpected legacy accounts or password format; manual review required. Nothing imported.');
+const store=new AuthStore(destination);
+store.transaction(()=>{for(const [user,hash] of rows)store.db.prepare('INSERT INTO users(username,name,hash,role) VALUES(?,?,?,?)').run(user,expected[user],hash,user==='chenghao'?'admin':'employee');store.audit('installer','legacy_import','four_accounts');});
+store.db.close();
+console.log('FOUR_USERS_IMPORTED legacy_passwords=verify_then_upgrade first_login_password_change=required publication_permission=disabled');

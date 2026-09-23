@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美客多税率监控 · 运营工作台</title><link rel="stylesheet" href="/tax/style.css"></head>
+<body>
+<main>
+  <header><a href="/">← 运营工作台</a><span>美客多账单 API · 墨西哥站</span></header>
+  <h1>每日代扣税率监控</h1>
+  <p id="status" role="status">正在读取…</p>
+  <section id="counts" class="counts"></section>
+  <p class="note">按墨西哥城订单创建日归属，统计 ISR 与 IVA 的实际代扣金额 ÷ 对应计税基数。比较前一日与再前一日；未出账订单不按零税率计算。</p>
+  <div class="actions"><label>店铺 <select id="shop"><option value="">全部店铺</option></select></label><button id="refresh">刷新已采集数据</button></div>
+  <div class="scroll"><table><thead><tr><th>店铺</th><th>昨日 ISR</th><th>前日 ISR</th><th>昨日 IVA</th><th>前日 IVA</th><th>账单覆盖</th><th>付款样本</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <h2>异常与提醒</h2><p>日税率变化达到 0.25 个百分点，或单笔付款偏离前日基准至少 0.5 个百分点时提醒；账单缺失或采集失败会单独标记。</p>
+  <div id="alerts"></div><p id="semantics" class="note"></p>
+</main><script src="/tax/app.js" defer></script>
+</body></html>

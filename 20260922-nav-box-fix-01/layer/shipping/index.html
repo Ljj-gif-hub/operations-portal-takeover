@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>墨西哥包邮监控 · 运营控制台</title>
+  <link rel="stylesheet" href="/shipping/style.css">
+</head>
+<body>
+<div class="portalShell">
+  <aside class="portalSidebar">
+    <div class="portalBrand"><span>OP</span><div><strong>运营控制台</strong><small>PROJECT OPERATIONS</small></div></div>
+    <nav class="portalNav" aria-label="统一工作台导航">
+      <a href="/?view=agents"><i>01</i><span><strong>Agent &amp; Skill</strong><small>角色与能力</small></span></a>
+      <a href="/?view=content"><i>02</i><span><strong>内容罗盘</strong><small>内容经营</small></span></a>
+      <a href="/?view=listing"><i>03</i><span><strong>自动上架连接</strong><small>聚合上架</small></span></a>
+      <a href="/?view=monitor"><i>04</i><span><strong>运营监控</strong><small>服务、任务、版本与健康状态</small></span></a>
+      <a href="/advertising"><i>05</i><span><strong>广告 TACOS 监控</strong><small>广告投放</small></span></a>
+      <a class="active" href="/shipping" aria-current="page"><i>06</i><span><strong>包邮监控</strong><small>运费与包邮</small></span></a>
+      <a href="/tax"><i>07</i><span><strong>税率监控</strong><small>税务状态</small></span></a>
+    </nav>
+    <div class="portalStatus"><i></i><div><strong>Ubuntu 验证工作台</strong><small>日报发送与商品发布均关闭</small></div></div>
+  </aside>
+  <section class="portalMain">
+    <header class="portalTopbar"><div><span>06</span><strong>包邮监控</strong></div><a class="portalAccountLink" href="/account"><span aria-hidden="true">⚙</span><b>个人账号 / 用户管理</b></a></header>
+    <nav class="portalMobileNav" aria-label="移动端统一工作台导航">
+      <a href="/?view=agents">Agent &amp; Skill</a><a href="/?view=content">内容罗盘</a><a href="/?view=listing">自动上架连接</a><a href="/?view=monitor">运营监控</a><a href="/advertising">广告 TACOS</a><a class="active" href="/shipping" aria-current="page">包邮监控</a><a href="/tax">税率监控</a>
+    </nav>
+    <main class="moduleContent">
+      <header class="moduleHero"><div><p class="eyebrow">MERCADO LIBRE / SHIPPING</p><h1>在售商品包邮监控</h1><p class="sub">统一查看店铺包邮状态、商品族混合情况和采集间隔内的变化记录</p></div><span class="moduleContext">美客多 API · 14 个授权账号 · 墨西哥</span></header>
+      <p id="status" class="statusNotice" role="status" aria-live="polite">正在读取…</p>
+      <section id="counts" class="cards" aria-label="数据概览"></section>
+      <p id="notice" class="statusNotice warning"></p>
+      <section class="panel">
+        <div class="filters"><label>店铺<select id="shop"><option value="">全部店铺</option></select></label><label>状态<select id="flag"><option value="">全部状态</option><option value="free">包邮</option><option value="paid">不包邮</option><option value="unknown">未知</option></select></label><label class="search">商品搜索<input id="search" placeholder="商品 ID / 标题"></label><button id="refresh" class="primaryAction" type="button">↻ 刷新数据</button></div>
+        <div class="tableHeading"><div><p class="sectionOverline">LISTING DETAIL</p><h2>在售商品明细</h2></div><span id="matched" class="muted"></span></div>
+        <div class="tableWrap tall"><table><thead><tr><th>店铺</th><th>商品 ID</th><th>标题</th><th>包邮状态</th><th>读取时间（中国）</th></tr></thead><tbody id="items"></tbody></table></div>
+      </section>
+      <section class="twoColumn">
+        <article class="panel"><div class="tableHeading"><div><p class="sectionOverline">MIXED STATUS</p><h2>混合状态核验</h2></div></div><p id="mixed" class="muted"></p><div id="families" class="compactList"></div></article>
+        <article class="panel"><div class="tableHeading"><div><p class="sectionOverline">CHANGE LOG</p><h2>变化记录</h2></div></div><p class="muted">记录采集间隔内发现的变化，并非变化发生的精确时刻；首次汇总不算状态变化。</p><div class="tableWrap"><table><thead><tr><th>店铺 / 商品</th><th>变化</th><th>发现时间（中国）</th><th>通知状态</th></tr></thead><tbody id="events"></tbody></table></div></article>
+      </section>
+      <p id="semantics" class="footnote"></p>
+    </main>
+  </section>
+</div>
+<script src="/shipping/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+moved agent-skill-manager -> sources/agent-skill-manager
+moved tiktok -> sources/tiktok
+removed empty dir sources/sources
+
+=== sources/ top level after flatten ===
+D agent-skill-manager
+D tiktok
+
+=== 09-09 基线 vs 当前镜像源码（仅 app/ lib/ public/ 配置）===
+baseline_files=40 current_files=53
+same=24 modified=16 added=13 removed=0
+
+--- 新增 (13) ---
+app\advertising\page.tsx
+app\monitoring.css
+app\portal-shell.tsx
+app\shipping\page.tsx
+app\tax\page.tsx
+lib\listing\credentials.ts
+lib\listing\direct-publication.ts
+lib\listing\listing-request.ts
+lib\listing\official-plan-binding.ts
+lib\listing\platform-preflight.ts
+lib\listing\publication-adapters.ts
+lib\listing\publication-plan.ts
+lib\listing\publication-readiness.ts
+
+--- 修改 (16) ---
+app\api\health\route.ts
+app\api\listing\preflight\route.ts
+app\api\listing\publish\route.ts
+app\api\ops-monitor\route.ts
+app\interactions.css
+app\layout.tsx
+app\listing\listing.module.css
+app\listing\page.tsx
+app\monitor\page.tsx
+app\page.tsx
+app\portal.css
+lib\listing\lingxing.ts
+lib\listing\registry.ts
+lib\listing\types.ts
+lib\listing\validation.ts
+tsconfig.json
+
+--- 移除 (0) ---
+
+--- 未变 (24) ---
+app\agent-skill-panel.module.css
+app\agent-skill-panel.tsx
+app\api\content-data\route.ts
+app\api\data-status\route.ts
+app\api\listing\connections\route.ts
+app\api\listing\lookup\route.ts
+app\chatgpt-auth.ts
+app\data\listing_product_cache.json
+app\freshness.mjs
+app\globals.css
+app\listing\layout.tsx
+lib\runtime-data.ts
+next-env.d.ts
+next.config.ts
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+postcss.config.mjs
+public\favicon.svg
+public\file.svg
+public\globe.svg
+public\og.png
+public\window.svg
+vite.config.ts
+
+=== 当前源码 app/ 完整清单 ===
+app\advertising\page.tsx
+app\agent-skill-panel.module.css
+app\agent-skill-panel.tsx
+app\api\content-data\route.ts
+app\api\data-status\route.ts
+app\api\health\route.ts
+app\api\listing\connections\route.ts
+app\api\listing\lookup\route.ts
+app\api\listing\preflight\route.ts
+app\api\listing\publish\route.ts
+app\api\ops-monitor\route.ts
+app\chatgpt-auth.ts
+app\data\listing_product_cache.json
+app\freshness.mjs
+app\globals.css
+app\interactions.css
+app\layout.tsx
+app\listing\layout.tsx
+app\listing\listing.module.css
+app\listing\page.tsx
+app\monitor\page.tsx
+app\monitoring.css
+app\page.tsx
+app\portal-shell.tsx
+app\portal.css
+app\shipping\page.tsx
+app\tax\page.tsx

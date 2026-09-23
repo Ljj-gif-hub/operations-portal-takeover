@@ -1,0 +1,11 @@
+474d99ee3a4004a71f3fa043378b4339d404a38ddd9ffb223bec63ba2870fcfd  ./collect-status.py
+b131e0fd1bbdad4b085074da23e82063ac43383082a8cf1c087d71171f46cc20  ./install.sh
+7723202009822048f37183de9335d97393248136c05f4fd66af77e58f1555df0  ./layer/Dockerfile
+ff4c37a94bd85036b8fe0b821637c49897bfa4b42eb9280f705588c185eaa784  ./layer/app/api/ops-monitor/route.ts
+c07d82486d8c286044ab3024e81442f4641737ef9284c474e5d55ef293584d7d  ./layer/app/interactions.css
+266f1fb50d70698f2a80214821e3087e51e04227f26123b6cb99e5057e4325bb  ./layer/app/monitor/page.tsx
+88c96343ee03c4a3eb13e6808dbbbae69623f258a4ed2d4057b91302c3bffae7  ./layer/tests/ops-monitor.test.mjs
+988ab1efe6c53b68ba141ec5f946eae487df1512ff1f3ff532aed1f496b7d98f  ./operations-monitor-snapshot.service
+4d1071575e04f8ef442ed43545a5b47f4c538814b4e74f984d0abe84e52456b8  ./operations-monitor-snapshot.timer
+62d7d86d262da741077e296c4e1f7a4546a2f9a15ae12f161faa16ef8b51db3a  ./portal.override.yaml
+4c360d5374ec15f9da4b31573445fb74eae746df4297747b339645f1f9c07350  ./verify-candidate.mjs

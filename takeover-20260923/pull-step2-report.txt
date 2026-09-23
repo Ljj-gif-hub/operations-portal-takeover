@@ -1,0 +1,15 @@
+﻿STEP=01_tar_incoming_packages
+incoming_tar_entries=174
+STEP=02_check_tar_in_image
+/usr/bin/tar
+STEP=03_export_current_source_from_image
+imagesrc_tar_entries=117
+STEP=04_verify_hosts_unchanged
+{"status":"ok","service":"operations-portal","mode":"operations","listing_mode":"direct_submission","release":"20260922-shipping-table-fit-01","send_enabled":false,"publish_enabled":true,"publish_gate":"authenticated_user_confirmation","publication_adapters":["tiktok_lotus","shein_yipaneima"],"authentication":"session"}
+STEP=05_sizes_and_hashes
+-rw-r--r-- 1 10001 10001 1627386 Sep 23 01:58 /tmp/_wb_imagesrc.tar.gz
+-rw-r--r-- 1 root  root   167561 Sep 23 01:58 /tmp/_wb_incoming.tar.gz
+d3685c59309c4e96c4898ff03385747e73b19b43c9ef7fde45f20155ac0537a0  /tmp/_wb_incoming.tar.gz
+d3b0abceb4012407dab39e7c78fb100d9c2084bdb4dfed7f83ccdb40bffab514  /tmp/_wb_imagesrc.tar.gz
+DONE
+EXIT=0

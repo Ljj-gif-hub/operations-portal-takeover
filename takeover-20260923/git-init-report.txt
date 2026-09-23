@@ -1,0 +1,24 @@
+﻿=== git init ===
+git.exe : warning: re-init: ignored --initial-branch=main
+所在位置 行:449 字符: 1
++ & $git -C $repo init -b main 2>&1 | Out-File $out -Append -Encoding u ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: re-ini...ial-branch=main 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Reinitialized existing Git repository in C:/Users/1/Documents/ChatGPT/鏈嶅姟鍣ㄦ帴绠?.git/
+=== effective config ===
+core.repositoryformatversion=0
+core.filemode=false
+core.bare=false
+core.logallrefupdates=true
+core.symlinks=false
+core.ignorecase=true
+core.autocrlf=false
+core.quotepath=false
+user.name=jack
+user.email=jack@192.168.0.2
+i18n.commitencoding=utf-8
+i18n.logoutputencoding=utf-8
+=== add ===

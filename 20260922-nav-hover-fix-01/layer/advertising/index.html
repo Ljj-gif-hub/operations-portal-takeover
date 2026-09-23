@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>广告 TACOS 监控 · 运营控制台</title>
+  <link rel="stylesheet" href="/advertising/style.css">
+</head>
+<body>
+<div class="portalShell">
+  <aside class="portalSidebar">
+    <div class="portalBrand"><span>OP</span><div><strong>运营控制台</strong><small>PROJECT OPERATIONS</small></div></div>
+    <nav class="portalNav" aria-label="统一工作台导航">
+      <a href="/?view=agents"><i>01</i><span><strong>Agent &amp; Skill</strong><small>角色与能力</small></span></a>
+      <a href="/?view=content"><i>02</i><span><strong>内容罗盘</strong><small>内容经营</small></span></a>
+      <a href="/?view=listing"><i>03</i><span><strong>自动上架连接</strong><small>聚合上架</small></span></a>
+      <a href="/?view=monitor"><i>04</i><span><strong>运营监控</strong><small>服务、任务、版本与健康状态</small></span></a>
+      <a class="active" href="/advertising" aria-current="page"><i>05</i><span><strong>广告 TACOS 监控</strong><small>广告投放</small></span></a>
+      <a href="/shipping"><i>06</i><span><strong>包邮监控</strong><small>运费与包邮</small></span></a>
+      <a href="/tax"><i>07</i><span><strong>税率监控</strong><small>税务状态</small></span></a>
+    </nav>
+    <div class="portalStatus"><i></i><div><strong>Ubuntu 验证工作台</strong><small>日报发送与商品发布均关闭</small></div></div>
+  </aside>
+  <section class="portalMain">
+    <header class="portalTopbar"><div><span>05</span><strong>广告 TACOS 监控</strong></div><a class="portalAccountLink" href="/account"><span aria-hidden="true">⚙</span><b>个人账号 / 用户管理</b></a></header>
+    <nav class="portalMobileNav" aria-label="移动端统一工作台导航">
+      <a href="/?view=agents">Agent &amp; Skill</a><a href="/?view=content">内容罗盘</a><a href="/?view=listing">自动上架连接</a><a href="/?view=monitor">运营监控</a><a class="active" href="/advertising" aria-current="page">广告 TACOS</a><a href="/shipping">包邮监控</a><a href="/tax">税率监控</a>
+    </nav>
+    <main class="moduleContent">
+      <header class="moduleHero"><div><p class="eyebrow">MERCADO LIBRE / ADVERTISING</p><h1>广告 TACOS 监控</h1><p class="sub">每天 09:30（北京时间）检查墨西哥城前一天数据，历史保留三个月</p></div><span class="moduleContext">美客多 · 墨西哥站 · Product Ads</span></header>
+      <div id="error" class="statusNotice error" role="alert" hidden></div>
+      <div id="runStatus" class="statusNotice" role="status" aria-live="polite">正在加载采集状态…</div>
+      <section class="cards" aria-label="数据概览"><article><span>统计日期</span><strong id="dayLabel">—</strong></article><article><span>TACOS 超过 4%</span><strong id="alertCount">—</strong></article><article><span>已采集产品</span><strong id="rowCount">—</strong></article><article><span>店铺覆盖</span><strong id="scopeCount">—</strong></article></section>
+      <section class="panel">
+        <div class="filters"><label>业务日期<select id="date" aria-label="业务日期"></select></label><label>店铺<select id="store"><option value="">全部店铺</option></select></label><label class="search">产品搜索<input id="search" placeholder="产品 ID、目录 ID 或标题"></label><label>数据范围<select id="mode"><option value="alerts">TACOS &gt; 4%</option><option value="all">全部产品</option></select></label><button id="export" class="primaryAction" type="button">↓ 导出 CSV</button></div>
+        <div class="tableHeading"><div><p class="sectionOverline">PRODUCT DETAIL</p><h2>产品明细 <span id="filteredCount"></span></h2></div><span id="updated" class="muted"></span></div>
+        <div class="tableWrap"><table><thead><tr><th>店铺 / 产品</th><th>目录或系列 ID</th><th>TACOS ↓</th><th>ACOS</th><th>广告花费*</th><th>广告销售额*</th><th>自然销售额*</th><th>点击 / 曝光</th><th>广告销量</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p id="empty" class="emptyState" hidden>当前筛选无匹配产品。</p>
+        <footer><span id="pageInfo"></span><div><button id="prev">‹ 上一页</button><button id="next">下一页 ›</button></div></footer>
+      </section>
+      <details class="panel"><summary>店铺采集与提醒状态</summary><div id="scopes"></div></details>
+      <p class="footnote">TACOS 为 API 直接返回的产品级指标。目录或系列 ID 供后台分组对照，可能包含多个产品。* 金额为 API 原值；无币种字段时不换汇、不跨币种合计。数据是当次采集快照，后续广告归因可能修订。</p>
+    </main>
+  </section>
+</div>
+<script type="module" src="/advertising/app.js"></script>
+</body>
+</html>

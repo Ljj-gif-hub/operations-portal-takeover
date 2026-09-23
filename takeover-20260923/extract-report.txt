@@ -1,0 +1,57 @@
+_wb_sources.tar.gz       -> sources            files=146 dirs=36 bytes=2588832
+_wb_incoming.tar.gz      -> incoming-packages  files=122 dirs=70 bytes=708827
+_wb_layers.tar.gz        -> release-layers     files=22 dirs=17 bytes=135158
+_wb_imagesrc.tar.gz      -> current-source     files=91 dirs=25 bytes=2376127
+
+=== current-source top level ===
+F .dockerignore
+D advertising
+D app
+D auth
+F Dockerfile.auth
+F Dockerfile.ubuntu
+F initialize-candidate.mjs
+D lib
+F next-env.d.ts
+F next.config.ts
+F package.json
+F pnpm-lock.yaml
+F pnpm-workspace.yaml
+F postcss.config.mjs
+D public
+D shipping
+D tax
+D tests
+F tsconfig.json
+F verify-live-weight.mjs
+F vite.config.ts
+
+=== current-source/app ===
+D advertising
+F agent-skill-panel.module.css
+F agent-skill-panel.tsx
+D api
+F chatgpt-auth.ts
+D data
+F freshness.mjs
+F globals.css
+F interactions.css
+F layout.tsx
+D listing
+D monitor
+F monitoring.css
+F page.tsx
+F portal-shell.tsx
+F portal.css
+D shipping
+D tax
+
+=== current-source/app/api ===
+D content-data
+D data-status
+D health
+D listing
+D ops-monitor
+
+=== sources top level ===
+D sources

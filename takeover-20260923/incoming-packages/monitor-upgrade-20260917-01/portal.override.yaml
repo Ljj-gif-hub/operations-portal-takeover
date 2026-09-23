@@ -1,0 +1,12 @@
+services:
+  portal:
+    image: local/operations-portal:20260917-monitor-02
+    environment:
+      OPS_WEB_RELEASE: 20260917-monitor-02
+      OPS_MONITOR_STATE_DIR: /data/ops-monitor
+    volumes:
+      - type: bind
+        source: /data/projects/operations/state/ops-monitor
+        target: /data/ops-monitor
+        read_only: true
+        bind: {create_host_path: false}

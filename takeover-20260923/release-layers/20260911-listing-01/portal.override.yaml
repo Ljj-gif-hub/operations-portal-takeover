@@ -1,0 +1,33 @@
+services:
+  portal:
+    image: local/operations-portal:20260911-listing-01
+    environment:
+      OPS_WEB_RELEASE: 20260911-listing-01
+      OPS_LISTING_APPROVALS_DIR: /data/listing-approvals
+      OPS_LISTING_STATE_DIR: /data/listing-publication
+      OPS_LISTING_ALLOWED_ORIGINS: http://192.168.0.2:8080,http://127.0.0.1:13080
+      LX_APP_ID_FILE: /run/secrets/listing/LX_APP_ID
+      LX_APP_SECRET_FILE: /run/secrets/listing/LX_APP_SECRET
+      TIKTOK_APP_KEY_FILE: /run/secrets/listing/TIKTOK_APP_KEY
+      TIKTOK_APP_SECRET_FILE: /run/secrets/listing/TIKTOK_APP_SECRET
+      TIKTOK_LOTUS_ACCESS_TOKEN_FILE: /run/secrets/listing/TIKTOK_LOTUS_ACCESS_TOKEN
+      TIKTOK_LOTUS_SHOP_CIPHER_FILE: /run/secrets/listing/TIKTOK_LOTUS_SHOP_CIPHER
+      SHEIN_STORE_A_OPEN_KEY_ID_FILE: /run/secrets/listing/SHEIN_STORE_A_OPEN_KEY_ID
+      SHEIN_STORE_A_SECRET_KEY_FILE: /run/secrets/listing/SHEIN_STORE_A_SECRET_KEY
+      SHEIN_STORE_B_OPEN_KEY_ID_FILE: /run/secrets/listing/SHEIN_STORE_B_OPEN_KEY_ID
+      SHEIN_STORE_B_SECRET_KEY_FILE: /run/secrets/listing/SHEIN_STORE_B_SECRET_KEY
+    volumes:
+      - type: bind
+        source: /data/projects/operations/secrets/20260911-listing-01
+        target: /run/secrets/listing
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /data/projects/operations/state/listing-approvals
+        target: /data/listing-approvals
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: /data/projects/operations/state/listing-publication
+        target: /data/listing-publication
+        bind: {create_host_path: false}

@@ -1,0 +1,5 @@
+services:
+  portal:
+    image: local/operations-portal:20260922-nav-hover-fix-01
+    environment:
+      OPS_WEB_RELEASE: 20260922-nav-hover-fix-01

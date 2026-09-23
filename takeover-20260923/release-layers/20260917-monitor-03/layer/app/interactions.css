@@ -1,0 +1,213 @@
+.shopPicker{position:relative}.shopMenu{position:absolute;right:0;top:46px;z-index:20;width:210px;background:white;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 16px 40px #17223824}.shopMenu button{display:flex;width:100%;justify-content:space-between;border:0;padding:11px 12px}.shopMenu button.selected{background:#eef3ff;color:#2f5ed7}.shopMenu small{color:#8994a6}.freshNote{text-align:right;margin:8px 0 -12px;color:#8a95a8;font-size:10px}.emptyState{margin-top:18px;padding:34px;text-align:center;border:1px dashed #d8deea;border-radius:12px;background:#fafbfe;color:#8792a5;font-size:12px}.modalBackdrop{position:fixed;inset:0;z-index:100;background:#10192e80;display:grid;place-items:center;padding:20px}.ownerModal{width:min(520px,100%);background:white;border-radius:16px;padding:22px;box-shadow:0 24px 80px #10192e55}.modalHead{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:18px}.modalHead h2{margin:0 0 5px;font-size:18px}.modalHead p{margin:0;color:#8490a3;font-size:11px}.modalHead>button{border:0;background:#f0f3f8;border-radius:8px;width:32px;height:32px;font-size:20px}.ownerModal label{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ownerModal label span b,.ownerModal label span small{display:block}.ownerModal label span b{font-size:12px}.ownerModal label span small{color:#8994a6;font-size:10px;margin-top:4px}.ownerModal input{width:100%;border:1px solid #dce2ec;border-radius:9px;padding:10px 11px;outline:none}.ownerModal input:focus{border-color:#4b70e9;box-shadow:0 0 0 3px #4b70e916}.modalActions{text-align:right;margin-top:17px}.modalActions button{border:0;background:#315fdc;color:white;border-radius:9px;padding:10px 22px}
+.controls select{border:1px solid var(--line);background:#fff;padding:10px 34px 10px 12px;border-radius:9px;color:#5d687a;cursor:pointer}
+.notManaged{display:inline-block;color:#7b8798;background:#eef1f5;border-radius:20px;padding:5px 9px;font-size:11px}
+.vr{grid-template-columns:1.25fr 1.5fr .75fr 1.05fr 1.2fr .7fr .55fr .45fr;min-width:1020px}.videoLink{display:inline-block;color:#315fdc;text-decoration:none;background:#eef3ff;border-radius:7px;padding:6px 9px;font-weight:600}.videoLink:hover{background:#dfe8ff}
+.ownerField{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}.ownerField span b,.ownerField span small{display:block}.ownerField span b{font-size:12px}.ownerField span small{color:#8994a6;font-size:10px;margin-top:4px}
+
+.monitorAlert {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+
+.monitorAlert.error {
+  border-color: #ffb7b7;
+  background: #fff5f5;
+}
+
+.monitorAlert.warning {
+  border-color: #f0cf85;
+  background: #fff7e6;
+}
+
+.monitorAlert ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 11px;
+}
+
+.monitorAlert strong {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.monitorServiceList {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.monitorServiceItem {
+  display: grid;
+  grid-template-columns: 1.1fr 96px 1fr 1fr;
+  gap: 10px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+
+.monitorServiceItem small,
+.monitorJob small,
+.monitorItem small,
+.monitorItem p {
+  color: #7887a0;
+  font-size: 11px;
+}
+
+.monitorServiceItem em {
+  justify-self: end;
+  text-align: right;
+  color: #8b97aa;
+  font-size: 11px;
+}
+
+.monitorBadge {
+  display: inline-block;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #eef1f8;
+  font-size: 11px;
+  color: #496183;
+}
+
+.monitorBadge.ok {
+  background: #e6f8ef;
+  color: #1f8a57;
+}
+
+.monitorBadge.warn {
+  background: #fff1d6;
+  color: #9f6c0f;
+}
+
+.monitorBadge.bad {
+  background: #ffe4e4;
+  color: #a33a3a;
+}
+
+.monitorBadge.idle {
+  background: #f0f3f9;
+  color: #68768a;
+}
+
+.monitorGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+
+.monitorItem {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.monitorItem strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.monitorJobs {
+  display: grid;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.monitorJob {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.monitorJob header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.monitorJob p {
+  margin: 0 0 8px;
+}
+
+.monitorTwoCol {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.2fr) 1fr;
+}
+
+.monitorOneCol {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+.monitorHardwareGrid { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 12px; margin-top: 14px; }
+.monitorHardwareCard { display: flex; flex-direction: column; gap: 8px; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: #fbfcff; min-width: 0; }
+.monitorHardwareCard > span { font-size: 12px; color: #65738b; }
+.monitorHardwareCard strong { font-size: 25px; line-height: 1.1; color: #18253c; }
+.monitorHardwareCard small,.monitorHardwareNote { font-size: 11px; color: #77869b; }
+.monitorHardwareNote { margin: 13px 0 0; }
+.monitorMeter { height: 8px; border-radius: 999px; background: #e8edf6; overflow: hidden; }
+.monitorMeter span { display: block; height: 100%; border-radius: inherit; background: #4e74e6; transition: width .3s ease; }
+.monitorTimeline { list-style: none; padding: 0; margin: 15px 0 0; border-top: 1px solid var(--line); }
+.monitorTimeline li { display: grid; grid-template-columns: minmax(145px,.24fr) 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.monitorTimeline time,.monitorTimeline small { color: #8290a4; font-size: 11px; }
+.monitorTimeline li > div { min-width: 0; }
+.monitorTimeline strong { margin-left: 8px; font-size: 12px; color: #25334a; }
+.monitorTimeline p { margin: 7px 0 4px; font-size: 11px; color: #5f7088; overflow-wrap: anywhere; }
+.monitorMore { margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 12px; background: white; color: #355bd1; cursor: pointer; }
+@media (max-width: 700px) { .monitorTimeline li { grid-template-columns: 1fr; gap: 5px; } }
+
+/* Glance-inspired widget layout for the operations page; all selectors stay scoped. */
+.opsBoard .content{max-width:1540px;padding-top:30px}
+.opsHero{align-items:center;gap:18px;margin-bottom:22px}
+.opsHero .eyebrow{color:#51779c;letter-spacing:.19em}
+.opsHero h1{font-size:29px;letter-spacing:-.035em}
+.opsHeroStatus{display:flex;align-items:flex-end;flex-direction:column;gap:8px;text-align:right}
+.opsHeroStatus .monitorBadge{font-weight:700;font-size:12px;padding:7px 13px}
+.opsHeroStatus small{font-size:11px;color:#73849b}
+.opsSnapshot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.opsSnapshot article{min-width:0;padding:16px 18px;border:1px solid #dae5ee;border-radius:13px;background:#fff;box-shadow:0 2px 10px #23425d06}
+.opsSnapshot article::before{content:"";display:block;width:22px;height:3px;border-radius:8px;background:#5b86d8;margin-bottom:13px}
+.opsSnapshot article:nth-child(2)::before{background:#2cba9a}.opsSnapshot article:nth-child(3)::before{background:#e5aa58}.opsSnapshot article:nth-child(4)::before{background:#8c78cf}
+.opsSnapshot span,.opsSnapshot strong,.opsSnapshot small{display:block}
+.opsSnapshot span{font-size:11px;color:#718097}.opsSnapshot strong{font-size:22px;line-height:1.2;margin:7px 0 9px;color:#1e3046;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.opsSnapshot .opsReleaseValue{font-size:17px;margin-top:11px}.opsSnapshot small{font-size:10px;color:#8a98a9}
+.opsAttention{display:grid;grid-template-columns:auto 1fr;align-items:start;gap:20px;padding:14px 18px;margin-bottom:14px;border-radius:12px;border:1px solid #ecd59f;background:#fffaf0}
+.opsAttention.error{border-color:#f3b4ad;background:#fff5f3}.opsAttention strong{white-space:nowrap;font-size:12px;color:#8e6428}.opsAttention.error strong{color:#b44943}
+.opsAttention strong span{margin-left:4px}.opsAttention ul{display:flex;flex-wrap:wrap;gap:5px 22px;padding:0;margin:0;list-style:none;color:#665b4f;font-size:11px}.opsAttention li::before{content:"•";margin-right:6px;color:#c99345}
+.opsWidgetGrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;align-items:start}
+.opsWidget{min-width:0;padding:18px 20px;border-color:#dce6ef;box-shadow:0 2px 11px #1f3e6205}
+.opsResources,.opsFreshness,.opsChanges{grid-column:span 7}.opsTasks,.opsServices{grid-column:span 5}
+.opsWidget .panelHead{align-items:flex-start;gap:12px;border-bottom:1px solid #edf1f5;padding-bottom:13px}
+.opsWidget .panelHead h2{font-size:16px;letter-spacing:-.01em;color:#1c3048}
+.opsWidget .panelHead p:not(.opsWidgetOverline){line-height:1.5;color:#8695a8}
+.opsWidgetOverline{font:700 9px/1.3 Arial,sans-serif!important;letter-spacing:.16em;color:#6f91b5!important;margin:0 0 7px!important}
+.opsCount{border-radius:8px;background:#edf4fa;color:#567493;padding:5px 8px;font-size:11px;white-space:nowrap}
+.opsBoard .monitorHardwareGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opsBoard .monitorHardwareCard{padding:15px 13px;gap:9px;background:#f8fbfd;border-color:#e3ebf2}
+.opsBoard .monitorHardwareCard strong{font-size:23px;font-variant-numeric:tabular-nums}
+.opsBoard .monitorHardwareCard small{min-height:25px;line-height:1.4;overflow-wrap:anywhere}
+.opsBoard .monitorMeter{height:6px;background:#e5edf3}.opsBoard .monitorMeter span{background:#4f8bc2}
+.opsBoard .monitorHardwareNote{margin-top:15px;line-height:1.6}
+.opsCompactList{display:grid;margin-top:2px}.opsCompactList article{padding:11px 0;border-bottom:1px solid #eef2f6}.opsCompactList article:last-child{border-bottom:0;padding-bottom:0}
+.opsCompactList article>div,.opsShopGrid article>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.opsCompactList strong,.opsShopGrid strong{font-size:12px;color:#263a50}.opsCompactList p{margin:6px 0 4px;color:#65778d;font-size:11px;line-height:1.5;overflow-wrap:anywhere}.opsCompactList small{color:#95a2b2;font-size:10px}
+.opsBoard .monitorBadge{font-size:10px;flex:none}.opsBoard .monitorBadge.ok{background:#e7f6ee;color:#247653}.opsBoard .monitorBadge.warn{background:#fff2d8;color:#936522}.opsBoard .monitorBadge.bad{background:#fee9e7;color:#a74440}
+.opsShopGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.opsShopGrid article{border:1px solid #e4ecf2;border-radius:11px;background:#f9fbfd;padding:13px;min-width:0}
+.opsShopGrid p{font-size:11px;color:#73869b;margin:13px 0 7px}.opsShopGrid p b{color:#243a53;font-variant-numeric:tabular-nums}.opsShopGrid small{font-size:10px;color:#91a0b1}
+.opsReleaseLine{display:flex;justify-content:space-between;gap:10px;padding:13px 0 4px;font-size:11px;color:#728397}.opsReleaseLine strong{color:#263a50;overflow-wrap:anywhere;text-align:right}
+.opsReleaseHistory{border-top:1px solid #edf1f5;padding-top:11px;margin:11px 0 0;font-size:10px;color:#8696a8;overflow-wrap:anywhere}
+.opsBoard .monitorTimeline{margin-top:6px;border-top:0}.opsBoard .monitorTimeline li{grid-template-columns:minmax(145px,.28fr) 1fr;padding:12px 0;gap:12px}.opsBoard .monitorTimeline li:last-child{border-bottom:0}.opsBoard .monitorTimeline strong{color:#263a50}.opsBoard .monitorTimeline p{line-height:1.55}
+.opsFootnote{margin:20px 0 0;color:#94a2b2;font-size:10px;text-align:right}
+@media(max-width:1150px){.opsBoard .monitorHardwareGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.opsResources,.opsFreshness,.opsChanges,.opsTasks,.opsServices{grid-column:1/-1}.opsBoard .monitorHardwareGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.opsBoard .content{padding-top:20px}.opsHeroStatus{align-items:flex-start;text-align:left;margin-top:14px}.opsSnapshot{grid-template-columns:repeat(2,minmax(0,1fr))}.opsAttention{grid-template-columns:1fr;gap:8px}.opsBoard .monitorHardwareGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.opsShopGrid{grid-template-columns:1fr}.opsBoard .monitorTimeline li{grid-template-columns:1fr;gap:5px}.opsWidget{padding:16px}.opsWidget .panelHead{display:flex}}

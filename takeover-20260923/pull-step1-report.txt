@@ -1,0 +1,14 @@
+﻿STEP=01_tar_sources
+STEP=02_tar_layers
+STEP=03_verify_hosts_unchanged
+{"status":"ok","service":"operations-portal","mode":"operations","listing_mode":"direct_submission","release":"20260922-shipping-table-fit-01","send_enabled":false,"publish_enabled":true,"publish_gate":"authenticated_user_confirmation","publication_adapters":["tiktok_lotus","shein_yipaneima"],"authentication":"session"}
+STEP=04_sizes_and_hashes
+-rw-r--r-- 1 root root   33116 Sep 23 01:58 /tmp/_wb_layers.tar.gz
+-rw-r--r-- 1 root root 1684717 Sep 23 01:58 /tmp/_wb_sources.tar.gz
+081f261a1445b1cfa067e65702a58fed9289e6f9eb586dcf51511cd11fcbb420  /tmp/_wb_sources.tar.gz
+a83aaf9e45c29cedf0e90b5a6e382b52a28dc45f6dd8867e142bc9e7bc704831  /tmp/_wb_layers.tar.gz
+STEP=05_tar_listing_counts
+sources_entries=182
+layers_entries=28
+DONE
+EXIT=0
