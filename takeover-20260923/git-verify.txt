@@ -1,0 +1,73 @@
+=== 当前分支 ===
+main
+
+=== 首次提交完整信息（验证中文是否正确写入） ===
+ff8ce0b5c6c82ff1b9bdf46a0da8ba788ea1d026
+作者: jack <jack@192.168.0.2>
+日期: Wed Sep 23 10:01:46 2026 +0800
+---
+chore: 建立版本管理基线（只读拉取服务器全量源码）
+
+本次为「接管源码」的第一步：把服务器上的完整源码以只读方式拉回本机，并首次纳入版本管理。
+
+一、拉取内容（服务器全程只读，未写入任何文件）
+- current-source/        门户当前全量源码 = 运行镜像 local/operations-portal:20260922-shipping-table-fit-01 的 /app
+                         导出时排除 node_modules / dist / .next / .vinext / .wrangler，共 91 个文件
+- sources/               releases/20260909-validation-03/sources/ 迁移基线
+                         agent-skill-manager（agents 服务）、tiktok（Python worker + dashboard 09-09 全量）
+- incoming-packages/     incoming/*/layer 与各包元数据（install.sh / promote.sh / SHA256SUMS / portal.override.yaml）
+- release-layers/        releases/*/layer（服务器上仅 20260917-monitor-03 保留）
+
+二、校验证据（均记录在 takeover-20260923/ 内）
+- 四个归档本地 SHA-256 与服务器端逐一完全一致
+- 拉取前后服务器状态零变更：sources 清单 145 个文件哈希全部相同，
+  uptime 仍为 2026-09-14 01:28:41，三个容器 ImageID / StartedAt / RestartCount 全部未变
+- 本机 7 个发布包的 layer 与镜像源码逐文件比对：最后一次发布 20260922-shipping-table-fit-01
+  除 app/portal.css 外全部一致（见下方已知问题）
+
+三、已知问题
+- app/portal.css 存在于 20260922 各发布包的 layer/ 中，但自 20260922-unified-ui-01 之后
+  的 Dockerfile 均未 COPY 该文件，因此镜像中的 portal.css 实际仍是 unified-ui-01 的版本。
+  即：后续几个包里的 portal.css 改动从未生效。接管时修改该文件必须同步补上 COPY 指令。
+- 服务器上 20260911-*、20260914-*、20260916-tax-01 等中间版本的增量包已不存在，
+  无法通过「基线 + 增量叠加」复原当前源码，故以运行镜像 /app 导出作为权威来源。
+
+四、说明
+- 未改动任何上传 / 部署逻辑（install.sh、promote.sh、SHA256SUMS 均未触碰）。
+- 未拉取任何数据库或密钥（candidate-auth 刻意未拉取）。
+- 后续回退方式：本机备份位于 C:\Users\1\Documents\ChatGPT\_backups\服务器接管-before-takeover-20260923-095714
+
+=== 工作区状态（应为空=干净） ===
+M takeover-20260923/git-init-report.txt
+?? takeover-20260923/_gitcheck.py
+
+=== 仓库对象 ===
+count: 0
+size: 0 bytes
+in-pack: 444
+packs: 1
+size-pack: 2.93 MiB
+prune-packable: 0
+garbage: 0
+size-garbage: 0 bytes
+
+=== 已追踪文件数 ===
+558
+
+=== current-source 已追踪文件数 ===
+91
+
+=== _raw 是否被排除（应为空） ===
+已正确排除
+
+=== 关键文件已入库: takeover-20260923/current-source/app/portal-shell.tsx ===
+YES
+
+=== 关键文件已入库: takeover-20260923/current-source/lib/listing/direct-publication.ts ===
+YES
+
+=== 关键文件已入库: takeover-20260923/current-source/auth/store.mjs ===
+YES
+
+=== 关键文件已入库: takeover-20260923/sources/tiktok/dashboard/tests/rendered-html.test 2.mjs ===
+YES
