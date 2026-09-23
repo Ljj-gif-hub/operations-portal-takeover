@@ -1,0 +1,575 @@
+.portalShell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  background: #f3f6fa;
+}
+
+/* 左侧边栏在所有切换中保持完全静止：外壳本身不做任何淡入淡出或位移。
+   进/离场只作用于 .portalMain —— 给 .portalShell 加 transform 会建立新的包含块，
+   把 position:fixed 的侧边栏降级成 absolute，页面滚动时会跳位。 */
+.portalLeaving .portalMain {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.portalSidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 50;
+  display: flex;
+  width: 240px;
+  flex-direction: column;
+  padding: 28px 18px 24px;
+  background: linear-gradient(180deg, #101a2e, #0b1424);
+  color: white;
+}
+
+.portalBrand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px;
+}
+
+.portalBrand > span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 11px;
+  background: linear-gradient(135deg, #3a6cf1, #18aaa4);
+  font-size: 12px;
+  font-weight: 850;
+}
+
+.portalBrand strong,
+.portalBrand small {
+  display: block;
+}
+
+.portalBrand strong {
+  font-size: 17px;
+}
+
+.portalBrand small {
+  margin-top: 4px;
+  color: #72819b;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+}
+
+.portalNav {
+  display: grid;
+  gap: 7px;
+  margin-top: 46px;
+}
+
+.portalNav button,
+.portalNav a,
+.portalMobileNav button,
+.portalMobileNav a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 13px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #91a0b8;
+  cursor: pointer;
+  font-family: inherit;
+  position: relative;
+  text-decoration: none;
+  text-align: left;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.portalNav button:hover,
+.portalNav button.active,
+.portalNav a:hover {
+  background: #213252;
+  color: white;
+}
+
+.portalNav button i,
+.portalNav a i,
+.portalMobileNav button i,
+.portalMobileNav a i {
+  color: #60708b;
+  font: 700 12px/1 var(--font-geist-mono);
+  font-style: normal;
+}
+
+.portalNav button.active i,
+.portalNav a.active i {
+  color: #63d8c7;
+}
+
+.portalNav a.active span strong {
+  color: #ffffff;
+}
+
+.portalNav a.active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(50% - 9px);
+  width: 2px;
+  height: 18px;
+  border-radius: 0 2px 2px 0;
+  background: #63d8c7;
+}
+
+.portalNav button span,
+.portalNav button strong,
+.portalNav button small,
+.portalNav a span,
+.portalNav a strong,
+.portalNav a small,
+.portalMobileNav button span,
+.portalMobileNav button strong,
+.portalMobileNav button small,
+.portalMobileNav a span,
+.portalMobileNav a strong,
+.portalMobileNav a small {
+  display: block;
+}
+
+.portalNav button strong,
+.portalNav a strong {
+  font-size: 14px;
+}
+
+.portalNav button small,
+.portalNav a small {
+  margin-top: 4px;
+  color: #687892;
+  font-size: 10px;
+}
+
+.portalStatus {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: auto;
+  padding: 18px 8px 0;
+  border-top: 1px solid #253149;
+}
+
+.portalStatus > i {
+  width: 8px;
+  height: 8px;
+  margin-top: 4px;
+  border-radius: 50%;
+  background: #3fd29a;
+  box-shadow: 0 0 0 4px #3fd29a1c;
+}
+
+.portalStatus strong,
+.portalStatus small {
+  display: block;
+}
+
+.portalStatus strong {
+  font-size: 12px;
+}
+
+.portalStatus small {
+  margin-top: 5px;
+  color: #73819a;
+  font-size: 10px;
+}
+
+.portalMain {
+  grid-column: 2;
+  min-width: 0;
+  transition: transform 90ms ease, opacity 90ms ease;
+}
+
+.portalTopbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  min-height: 62px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 36px;
+  border-bottom: 1px solid #e1e6ed;
+  background: #f8fafce8;
+  backdrop-filter: blur(14px);
+}
+
+.portalTopbar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portalTopbarTitle {
+  min-width: 0;
+  animation: titleIn 160ms ease both;
+}
+
+@keyframes titleIn {
+  from {
+    opacity: 0;
+    transform: translateX(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.portalTopbarTitle > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e6edf8;
+  color: #36588f;
+  font: 750 10px/1 var(--font-geist-mono);
+}
+
+.portalTopbar strong {
+  font-size: 14px;
+}
+
+.portalAccountActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.portalAccountLink,
+.portalUsersLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 4px 12px 4px 5px;
+  border: 1px solid #dfe5ee;
+  border-radius: 11px;
+  background: #fff;
+  color: #4d5c73;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.portalAccountLink:hover,
+.portalUsersLink:hover {
+  border-color: #bdcce4;
+  color: #294d86;
+}
+
+.portalAccountAvatar {
+  display: grid;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: #315cbd;
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.portalAccountCopy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  text-align: left;
+}
+
+.portalAccountCopy b {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.portalAccountCopy small {
+  color: #7a8799;
+  font-size: 10px;
+}
+
+.portalUsersLink {
+  gap: 7px;
+  padding: 9px 12px;
+}
+
+.portalUsersLink > span {
+  color: #587099;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.portalMobileNav {
+  display: none;
+}
+
+.portalViewStack {
+  position: relative;
+  min-width: 0;
+}
+
+.portalView {
+  min-width: 0;
+  animation: viewEnter 220ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.portalViewLeaving {
+  position: absolute;
+  inset: 0 0 auto 0;
+  pointer-events: none;
+  animation: viewLeave 160ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes viewLeave {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.995);
+  }
+}
+
+.portalLoading {
+  display: grid;
+  min-height: 420px;
+  place-content: center;
+  gap: 8px;
+  color: #1f2f48;
+  text-align: center;
+}
+
+.portalLoading b {
+  font-size: 15px;
+}
+
+.portalLoading span {
+  color: #78879b;
+  font-size: 12px;
+}
+
+.smallText {
+  color: #7f8ea3;
+  font-size: 11px;
+}
+
+.portalAlert {
+  margin: 16px 0;
+  padding: 12px 14px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: #fafbff;
+}
+
+.portalAlert.error {
+  border-color: #ffb7b7;
+  background: #fff5f5;
+}
+
+.portalAlert.warning {
+  border-color: #f0cf85;
+  background: #fff7e6;
+}
+
+.portalAlert ul {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  font-size: 12px;
+}
+
+.moduleShell {
+  min-height: auto;
+}
+
+.moduleShell .content {
+  grid-column: auto;
+}
+
+.portalView[data-view="content"] {
+  background: #f4f6fa;
+}
+
+.portalView[data-view="listing"] {
+  background: #f3f6fa;
+}
+
+.portalView[data-view="monitor"] {
+  background: #f3f8ff;
+}
+
+.portalNav button:focus-visible,
+.portalNav a:focus-visible,
+.portalMobileNav button:focus-visible,
+.portalMobileNav a:focus-visible,
+.portalAccountLink:focus-visible,
+.portalUsersLink:focus-visible {
+  outline: 3px solid #4b78ed55;
+  outline-offset: 2px;
+}
+
+@media (max-width: 960px) {
+  .portalShell {
+    grid-template-columns: 1fr;
+  }
+
+  .portalSidebar {
+    display: none;
+  }
+
+  .portalMain {
+    grid-column: 1;
+  }
+
+  .portalTopbar {
+    padding: 0 24px;
+  }
+
+  .portalMobileNav {
+    position: sticky;
+    top: 62px;
+    z-index: 35;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 8px 16px;
+    border-bottom: 1px solid #e1e6ed;
+    background: #f8fafcf0;
+    backdrop-filter: blur(14px);
+  }
+
+  .portalMobileNav button,
+  .portalMobileNav a {
+    flex: 0 0 124px;
+    justify-content: center;
+    padding: 9px 8px;
+    border: 1px solid transparent;
+    text-align: center;
+  }
+
+  .portalMobileNav button.active,
+  .portalMobileNav a.active,
+  .portalMobileNav a:hover {
+    border-color: #cdd9ec;
+    background: white;
+    color: #1d355c;
+  }
+
+  .portalMobileNav button i,
+  .portalMobileNav button small,
+  .portalMobileNav a i,
+  .portalMobileNav a small {
+    display: none;
+  }
+
+  .portalMobileNav button strong,
+  .portalMobileNav a strong {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 620px) {
+  .portalTopbar {
+    padding: 0 16px;
+  }
+
+  .portalAccountActions {
+    gap: 6px;
+  }
+
+  .portalAccountCopy small,
+  .portalUsersLink b {
+    display: none;
+  }
+
+  .portalAccountLink {
+    padding-right: 6px;
+  }
+
+  .portalUsersLink {
+    padding: 10px;
+  }
+
+  .portalMobileNav {
+    padding: 7px 8px;
+  }
+
+  .portalMobileNav button,
+  .portalMobileNav a {
+    flex-basis: 112px;
+    padding: 8px 4px;
+  }
+
+  .portalMobileNav button strong,
+  .portalMobileNav a strong {
+    font-size: 11px;
+  }
+}
+
+.portalShell button,
+.portalShell a.button {
+  transition: transform 160ms ease, filter 160ms ease;
+}
+
+.portalShell button:not(:disabled):active,
+.portalShell a.button:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portalLeaving .portalMain {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
+
+  .portalView,
+  .portalTopbarTitle {
+    animation: none;
+  }
+
+  .portalViewLeaving {
+    display: none;
+  }
+
+  .portalNav button,
+  .portalNav a,
+  .portalMobileNav button,
+  .portalMobileNav a,
+  .portalAccountLink,
+  .portalUsersLink,
+  .portalShell button,
+  .portalShell a.button {
+    transition: none;
+  }
+
+  .portalShell button:not(:disabled):active,
+  .portalShell a.button:active {
+    transform: none;
+  }
+}

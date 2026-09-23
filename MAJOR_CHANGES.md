@@ -258,4 +258,77 @@
 - 交叉过渡期间旧视图以绝对定位叠放，因此切换瞬间容器高度以新视图为准；两个视图高度差异很大时，页面滚动位置可能有一次轻微跳动，属该方案的固有取舍。
 - 开启系统「减弱动效」后所有位移、缩放与回弹都会被关闭，仅保留淡入，这是刻意的无障碍取舍。
 
+---
 
+## 2026-09-23：页面切换时左侧边栏保持完全静止（取消侧栏与外壳动画）
+
+**发布版本：** `20260923-account-ui-03`  
+**生产入口：** `http://192.168.0.2:8080/`  
+**状态：** 已部署，运行健康
+
+### 改动目的
+
+`20260923-account-ui-02` 上线后，用户提出：在跳转页面 / 工作台视图时，左侧边栏跟着播放动画（外壳淡出、选中态竖条生长），观感不对；希望**左边侧栏保持在原地不动**，只有右侧内容区参与过渡。本次只做动效范围的收敛，不涉及任何业务功能。
+
+### 主要改动
+
+- 把「页面切换动画」的作用范围从「整个外壳 + 侧栏」收窄到**仅主内容区 `.portalMain`**：
+  - `.portalShell` 移除全部 `transition` 与 `animation`，现在只负责布局（`min-height`、`display: grid`、`grid-template-columns: 240px minmax(0,1fr)`、背景色），任何切换都不再让它动。
+  - 跨路由离开过渡改为只作用于主区：`.portalLeaving .portalMain { opacity: 0; transform: translateY(-6px); }`；删除原先作用于外壳的 `.portalLeaving .portalShell { opacity: 0 }`。
+  - `.portalMain` 保留 `transition: transform 90ms ease, opacity 90ms ease`，因此右侧内容在路由切换时仍有轻微的淡出 + 上移，侧栏完全静止。
+  - 删除 `@keyframes portalFade`（外壳淡入的关键帧），外壳不再有入场动画。
+- 侧栏选中态竖条改为静态渲染：
+  - 删除 `@keyframes navBarIn`；
+  - 从 `.portalNav a.active::before` 上移除 `animation: navBarIn 150ms ...` 与 `transform-origin: center`；
+  - 选中态薄荷色竖条（`#63d8c7`）现在一步到位、不再有生长动画。
+- 工作台内部视图切换（`portalViewStack` / `viewEnter` / `viewLeave` / `titleIn`）**保持不变**，因为它们的动画都只在主内容区内部，不涉及侧栏；本次只拆掉侧栏与外壳那一层。
+- `prefers-reduced-motion: reduce` 兜底同步收敛：移除 `.portalShell` 的 `animation` 与 `.portalLeaving .portalShell` 的 `transition`，保留的内容侧兜底为 `.portalLeaving .portalMain { transform: none; transition: opacity 120ms ease }`。
+- 回归测试同步调整：删除「必须存在 `@keyframes navBarIn`」的断言，把侧栏守卫改为断言 `.portalLeaving .portalShell` **不存在**，并新增第 12 项测试 `left sidebar stays completely static while views and routes switch`（断言编译产物中无 `portalFade` / `navBarIn` / `@keyframes` 相关侧栏动画，`.portalShell` 无 animation/transition，`.portalNav a.active::before` 无 animation/transform-origin，减弱动效块内主线位移归零）。
+- 未改动任何业务接口、数据字段、采集任务、权限模型与发布审批逻辑。
+
+### 基础设施修复（重要，与业务无关但影响后续所有发布）
+
+- 本次发布在构建阶段首次遇到 Docker overlay2 报错 **`max depth exceeded`**：`install.sh` 的 `npm/pnpm build` 层在执行成功、**提交（commit）阶段**被拒绝。
+- 根因：本项目镜像采用「`FROM 上一版镜像`」逐层叠加的发布方式，每版新增约 `11` 层。实测层链长度：`shipping-table-fit-01 = 142` → `account-ui-01 = 153` → `account-ui-02 = 164`；到 `164` 层时，**带大量文件增删的真实构建层无法提交，而空层 `RUN echo ok` 仍能成功**（通过对照实验确认，排除了网络 / 磁盘 / 构建脚本本身的问题）。
+- 修复：在发布用 `layer/Dockerfile` 里把上一版镜像**压平**再叠加改动 —— 多阶段 `FROM ${BASE_IMAGE} AS previous` + `FROM scratch` + `COPY --from=previous / /`，随后**显式重新声明** `ENV` / `USER` / `WORKDIR` / `ENTRYPOINT` / `CMD` / `EXPOSE` / `HEALTHCHECK`（压平会丢掉原镜像的 config 继承，取值逐项照抄自 `20260923-account-ui-02` 的 `docker image inspect`）。
+- 效果：层链 **`164` → `9`**，镜像体积 `1028 MB → 995 MB`；压平前后镜像 config 逐字段一致、`getcap` 输出一致（未丢失文件能力）、关键文件哈希一致（仅 `portal.css` 因本次改动而不同）。
+
+### 数据与安全
+
+- 未重启服务器，只重建 `operations-validation-portal-1` 门户容器。
+- 未修改生产业务数据、采集结果、用户权限模型或发布审批逻辑。
+- 候选环境使用生产认证数据库的隔离副本，测试完成后已删除候选副本 `releases/20260923-account-ui-03/candidate-auth`。
+- 广告、包邮、税率数据在门户容器中保持只读挂载；旧业务静态脚本继续通过 SHA-256 校验，未变更。
+- 本次改动全部为纯 CSS 与关键帧的删减，不引入任何新的网络请求、定时轮询或数据读取。
+
+### 部署与回滚
+
+- 上一生产镜像：`local/operations-portal:20260923-account-ui-02`
+- 当前生产镜像：`local/operations-portal:20260923-account-ui-03`
+- 两阶段发布：先由 `install.sh`（`CANDIDATE_ONLY=1`）构建 3086 端口隔离候选并校验，再由 `promote.sh` 切换生产；任一步失败自动回滚旧镜像。
+- compose override 链在 `account_ui_01` 之后追加 `account_ui_02` 一层（新增变量 `account_ui_02`），使 `old` 组合与 `promote` 前的真实生产配置等价，保证自动回滚落在正确镜像上。
+- `install.sh` 的生产基线断言由 `20260923-account-ui-01` 更正为 `20260923-account-ui-02`；`old_image` 同步为 `20260923-account-ui-02`。
+- 已删除候选认证数据库隔离副本 `releases/20260923-account-ui-03/candidate-auth`；按惯例保留 `incoming/20260923-account-ui-03`。
+- 历史镜像全部保留（`20260923-account-ui-02` 与 `20260923-account-ui-03` 均在本地镜像库中），未执行任何镜像清理，供回滚使用；仅清理了构建过程产生的悬空（dangling）中间层。
+- 运维排障提示：本次两次失败均因**发布执行脚本自身**引入——脚本先 `cd` 进 `/tmp/<包名>`，随后又把这个目录 `mv` 走，导致 shell 的当前工作目录失效，`install.sh` 第一行 `source_dir="$(cd -- "$(dirname -- "$0")" && pwd -P)"` 直接失败（`getcwd: cannot access parent directories`），日志里看不到任何构建输出。正确做法是**脚本不要 `cd` 进待移动的目录**（或移动前先 `cd /`）。
+
+### 验证结果
+
+- 发布包 `SHA256SUMS` 共 `11` 项，本地自校验与服务器 `incoming` 目录校验全部通过；`SHA256SUMS` 为 LF 且无 BOM。与 02 相比仅 `layer/app/portal.css`、`layer/tests/unified-ui.test.mjs`、`layer/Dockerfile` 三项哈希不同。
+- 本地测试与候选镜像内测试均为 `19/19` 通过（在 02 的 `18` 项基础上新增 1 项：侧栏静止；并移除 1 项已不适用的 `navBarIn` 关键帧断言）。
+- 压平对照验证：镜像层数 `164 → 9`，config 全部字段 `SAME`，`getcap` 一致，关键文件哈希一致，镜像内 `node --test` `19/19` 通过。
+- 镜像内容比对：编译产物命中 `portalViewStack`（6 处）、`portalViewLeaving`（10 处）、`viewEnter`（8 处）、`viewLeave`（8 处）、`titleIn`（8 处）；`portalFade` / `navBarIn` / `portalEnter` 均命中 `0` 处。编译后的 CSS 中 `.portalShell` 规则已不含 animation/transition，`@keyframes` 只剩 `barGrow` / `barLabel` / `chartFade` / `titleIn` / `viewEnter` / `viewLeave`。
+- 候选容器：8 项路由（`303/303/303/303/303/303/401/200`）与 4 项深链视图检查全部符合预期，`/login` 返回 `200`，健康检查通过。
+- 切换后：门户容器 `running / healthy`，重启次数 `0`；`/api/health` 返回 `release=20260923-account-ui-03`、`listing_mode=direct_submission`、`publish_enabled=true`、`authentication=session`，生产配置完整保留（与切换前一致）。
+- 8 项生产路由检查全部通过：`/`、`/monitor`、`/advertising`、`/shipping`、`/tax`、`/account` 返回 `303`，`/api/ops-monitor` 返回 `401`，`/login` 返回 `200`。
+- `mexico-profit-daily-profit-daily-1` 与 `operations-validation-agents-1` 的容器 ID、镜像 ID、启动时间与切换前完全一致（分别为 `4ad44217…` / `2026-09-14T08:39:29Z` 与 `3de0d17b…` / `2026-09-15T02:43:42Z`），未被重建。
+- 旧业务静态资源哈希未变：广告、包邮、税率 `app.js` 与认证 `store.mjs`。
+- 未执行：内容罗盘 / `/account` 等需登录页面的浏览器像素级目视回归，最终视觉效果由用户自行确认。
+
+### 已知限制
+
+- 本次只让**左边侧栏**静止；右侧主内容区在路由切换时仍有 `90ms` 的淡出 + 上移，工作台内部视图切换也保留原有交叉过渡 —— 这是刻意保留的，若也希望内容区完全不动，需要另行调整 `.portalMain` 的 `transition`。
+- 压平镜像会丢失原镜像的 config 继承，因此此后每一版发布包的 `layer/Dockerfile` **必须显式重新声明** `ENV` / `USER` / `WORKDIR` / `ENTRYPOINT` / `CMD` / `EXPOSE` / `HEALTHCHECK`，任一漏写都会造成镜像启动行为偏移。本次已逐字段对照确认一致。
+- 压平把层链重置回个位数，但**之后的版本仍会按「每版约 11 层」继续累加**；若继续沿用不压平的写法，约十几版后会再次触顶。建议后续发布继续保持压平写法，或定期重建基线镜像。
+- 候选环境有意缺少生产的 listing 与认证配置（候选由一次性 `docker run` 启动），其 `/api/health` 会显示 `listing_mode=reviewed_plan_required`、`publish_enabled=false`，属预期现象，不是故障（与 02 表现一致）。因此候选只能验证页面渲染与路由，不能验证发布、上架等业务流。
+- 开启系统「减弱动效」后，内容区的剩余过渡也会被关闭，仅保留极淡的淡入。

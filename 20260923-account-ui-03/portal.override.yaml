@@ -1,0 +1,5 @@
+services:
+  portal:
+    image: local/operations-portal:20260923-account-ui-03
+    environment:
+      OPS_WEB_RELEASE: 20260923-account-ui-03
